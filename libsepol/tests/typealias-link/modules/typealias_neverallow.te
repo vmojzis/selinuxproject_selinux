@@ -1,0 +1,19 @@
+module typealias_neverallow 1.0;
+
+require {
+	class CLASS1 { PERM1 };
+}
+
+type typealias_nv_t;
+
+# This allow violates the neverallow below.  The neverallow only applies if
+# the optional block is enabled, which it must be because the alias exists.
+allow typealias_nv_t typealias_nv_t:CLASS1 PERM1;
+
+optional {
+	require {
+		type typealias_alias_t;
+	}
+
+	neverallow typealias_nv_t self:CLASS1 PERM1;
+}

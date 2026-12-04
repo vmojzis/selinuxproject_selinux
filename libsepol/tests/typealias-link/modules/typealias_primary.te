@@ -1,0 +1,12 @@
+module typealias_primary 1.0;
+
+require {
+	class CLASS1 { PERM1 };
+}
+
+# The primary type and its alias.  Other modules refer to the alias, which is
+# what the regression fails to resolve.
+type typealias_primary_t;
+typealias typealias_primary_t alias typealias_alias_t;
+
+allow typealias_primary_t typealias_primary_t:CLASS1 PERM1;

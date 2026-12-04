@@ -1,0 +1,11 @@
+module typealias_hard 1.0;
+
+# A global requirement on an alias.  Without the fix this requirement is
+# reported as unmet and semodule_link refuses to link the module, even though
+# the alias is declared by typealias_primary.
+require {
+	type typealias_alias_t;
+	class CLASS1 { PERM1 };
+}
+
+allow typealias_alias_t typealias_alias_t:CLASS1 PERM1;

@@ -1,0 +1,17 @@
+module typealias_optional 1.0;
+
+require {
+	class CLASS1 { PERM1 };
+}
+
+# The alias requirement is met, so this block must stay enabled and
+# typealias_opt_t and its rule must be present in the expanded policy.
+optional {
+	require {
+		type typealias_alias_t;
+		class CLASS1 { PERM1 };
+	}
+
+	type typealias_opt_t;
+	allow typealias_opt_t typealias_opt_t:CLASS1 PERM1;
+}

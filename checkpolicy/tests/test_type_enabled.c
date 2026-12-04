@@ -25,9 +25,12 @@ int main(void)
 	assert(hashtab_insert(p.p_types.table, name, &type) == 0);
 	p.decl_val_to_struct = index;
 	/* Types, attributes, and aliases use the declared bitmap, not merely
-	 * the presence of an enabled block in the mixed scope list. */
+	 * the presence of an enabled block in the mixed scope list.  An alias
+	 * has its own s.value while its declaration is recorded under the
+	 * primary type's value. */
 	for (unsigned int flavor = TYPE_TYPE; flavor <= TYPE_ALIAS; flavor++) {
 		type.flavor = flavor;
+		type.s.value = (flavor == TYPE_ALIAS) ? 2 : 1;
 		for (unsigned int enabled = 0; enabled < 8; enabled++)
 			for (unsigned int declared = 0; declared < 8;
 			     declared++) {

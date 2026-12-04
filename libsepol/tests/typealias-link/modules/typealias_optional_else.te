@@ -1,0 +1,21 @@
+module typealias_optional_else 1.0;
+
+require {
+	class CLASS1 { PERM1 };
+}
+
+type typealias_else_t;
+
+# The optional requirement on the alias is met, so the optional branch must be
+# taken and the else branch must not be.
+optional {
+	require {
+		type typealias_alias_t;
+		class CLASS1 { PERM1 };
+	}
+
+	type typealias_optelse_t;
+	allow typealias_optelse_t typealias_optelse_t:CLASS1 PERM1;
+} else {
+	allow typealias_else_t typealias_else_t:CLASS1 PERM1;
+}

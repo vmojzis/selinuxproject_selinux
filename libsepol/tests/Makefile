@@ -78,4 +78,10 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
 test-conditional-count: regression/test_conditional_count
 	./regression/test_conditional_count
 
-.PHONY: all policies clean test test-conditional-count
+# Regression test for type alias enablement in linked modular policy.
+# Needs checkmodule, checkpolicy, semodule_package, semodule_link and
+# semodule_expand, so it is not part of the CUnit test run.
+test-typealias-link:
+	./typealias-link/run.sh
+
+.PHONY: all policies clean test test-conditional-count test-typealias-link
